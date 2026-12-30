@@ -34,7 +34,7 @@ title = '解锁 Redmi Note 13R 的 BL 锁'
 suddenBook 的临时 Root 方案使用的系统版本是 OS3.0.304。
 如果你要使用 suddenBook 的临时 root 方案，请先确保操作系统版本一致，并且开机至少 10 分钟。
 
-```
+```bash
 # 进入第一步的目录
 cd 01_temp_root/wacom_cve_2026_99491_breeze
 
@@ -60,7 +60,7 @@ bash "./backup_breeze_sensitive.sh"
 
 ### 刷入工程 abl
 
-```
+```bash
 adb push "./abl_engineering_BREEZE.elf" "/data/local/tmp/abl_engineering_BREEZE.elf"
 adb shell "su -c 'dd if=/data/local/tmp/abl_engineering_BREEZE.elf of=/dev/block/by-name/abl_a bs=4096 conv=fsync'"
 adb shell "su -c 'dd if=/data/local/tmp/abl_engineering_BREEZE.elf of=/dev/block/by-name/abl_b bs=4096 conv=fsync'"
@@ -74,14 +74,14 @@ adb shell "su -c 'sync'"
 
 ### 进入 fastboot：
 
-```
+```bash
 adb reboot bootloader
 fastboot devices
 ```
 
 ### 刷入工程包
 
-```
+```bash
 cd "./ENG/"
 bash "./flash_all.sh"
 ```
@@ -89,7 +89,7 @@ bash "./flash_all.sh"
 请注意：这一步会清空你的所有数据，请再次确认你是否备份了数据！
 等待设备启动之后：
 
-```
+```bash
 adb devices
 adb shell uname -r
 adb shell id
@@ -99,7 +99,7 @@ adb shell id
 
 ### 清除 FRP 和数据
 
-```
+```bash
 adb devices
 adb reboot bootloader
 fastboot devices
@@ -122,13 +122,15 @@ fastboot reboot
 
 不同设备版本的 GPT 内容可能不同，所以建议根据本机生成。
 
+```bash
 bash "./tools/generate_breeze_gpt.sh"
+```
 
 ### 刷入 GPT / TWRP / ABL
 
 这里刷入的 GPT 是强解 BL 的一块拼图，利用了该设备平台检测到 `vbmeta` 分区不存在时会跳过 `KEYMASTER_MILESTONE_CALL`，导致 Keymaster TA 的 `READ/WRITE_KM_DEVICE_STATE` 失去限制的问题。
 
-```
+```bash
 adb reboot bootloader
 fastboot devices
 fastboot getvar current-slot
@@ -143,13 +145,13 @@ fastboot reboot recovery
 此时你的触摸大概率会失效，甚至有可能会黑屏（但是笔者的设备上触摸和屏幕是正常工作的，不知道为什么），但这是正常的。
 使用下面的命令检查设备状态：
 
-```
+```bash
 adb devices -l
 ```
 
 预期内容如：
 
-```
+```bash
 <serial> recovery usb:... product:... model:... device:...
 ```
 
@@ -169,7 +171,7 @@ export LD_LIBRARY_PATH=/vendor/lib64:/system/lib64:$LD_LIBRARY_PATH
 运行之后把这个终端放着不动即可
 如果这里提示 `qseecomd` 已经存在进程，那就忽略
 
-```
+```bash
 adb push "./images/poc14r" "/sbin/poc"
 adb shell chmod +x "/sbin/poc"
 adb shell chmod 0666 "/dev/qseecom"
@@ -188,7 +190,7 @@ Current state:
 
 只有看到上述状态后，才执行：
 
-```
+```bash
 adb shell "printf 'YES\n' | /sbin/poc -w"
 adb shell /sbin/poc
 ```
