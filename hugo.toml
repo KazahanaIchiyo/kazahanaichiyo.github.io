@@ -1,4 +1,4 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://kazahana.github.io/'
 locale = 'zh-cn'
 title = "Kazahana Ichiyo's blog"
 theme = 'etch'
