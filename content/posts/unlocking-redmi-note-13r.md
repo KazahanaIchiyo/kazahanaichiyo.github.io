@@ -126,6 +126,16 @@ fastboot reboot
 bash "./tools/generate_breeze_gpt.sh"
 ```
 
+#### 注意
+
+截止笔者解锁的时候，这一步有一个小问题：
+
+```text
+python3: can't open file '/home/ichiyo/breeze/03_unlock/tools/tools/make_breeze_gpt.py': [Errno 2] No such file or directory
+```
+
+如果你遇到了这个问题，请打开 `tools/generate_breeze_gpt.sh` 查看第五行，将其中的 `"$HERE/tools/tools/make_breeze_gpt.py"` 改成 `"$HERE/tools/make_breeze_gpt.py"`
+
 ### 刷入 GPT / TWRP / ABL
 
 这里刷入的 GPT 是强解 BL 的一块拼图，利用了该设备平台检测到 `vbmeta` 分区不存在时会跳过 `KEYMASTER_MILESTONE_CALL`，导致 Keymaster TA 的 `READ/WRITE_KM_DEVICE_STATE` 失去限制的问题。
