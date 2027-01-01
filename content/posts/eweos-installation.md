@@ -1,6 +1,6 @@
 +++
 date = '2027-01-01T15:24:16Z'
-draft = true
+draft = false
 title = 'eweOS 安装'
 +++
 
